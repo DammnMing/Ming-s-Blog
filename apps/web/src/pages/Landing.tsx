@@ -52,15 +52,15 @@ export function Landing() {
     []
   );
 
-  // 全栈首屏真机展台：工程类项目
+  // 全栈首屏真机展台：仅展示真实上线交付的工程项目（撤下筹备期项目）
   const devStageProjects = useMemo(
-    () => SHOWCASE_PROJECTS.filter((p) => p.category === "dev"),
+    () => SHOWCASE_PROJECTS.filter((p) => p.category === "dev" && p.id !== 8),
     []
   );
 
-  // 重点项目区（杂志跨页深度策展）：精选 3 个镇馆大作（全栈模式纯工程 100%）
+  // 重点项目区（杂志跨页深度策展）：全栈模式仅展示 2 个真实上线交付的镇馆项目
   const curatedProjects = useMemo(() => {
-    const order = isDev ? [7, 10, 8] : [1, 7, 4];
+    const order = isDev ? [7, 10] : [1, 7, 4];
     return order
       .map((id) => SHOWCASE_PROJECTS.find((p) => p.id === id))
       .filter((p): p is ShowcaseProject => Boolean(p));
@@ -123,22 +123,22 @@ export function Landing() {
                   </Link>
                 </div>
 
-                {/* 工程核心状态指标带：平衡左右高度与技术质感 */}
+                {/* 工程核心状态指标带：聚焦真实业务落地与交付质量 */}
                 <div className="mt-8 border border-blue-400/20 bg-[#0A1120]/85 divide-y sm:divide-y-0 sm:divide-x divide-blue-400/15 grid grid-cols-1 sm:grid-cols-3">
                   <div className="px-4 py-3.5">
-                    <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">CONCURRENCY</p>
-                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">30+ 在线</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">日流水 3K+ 生产服务</p>
+                    <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">PRODUCTION</p>
+                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">30 人日用</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">日流水 3K+ 稳定运行</p>
                   </div>
                   <div className="px-4 py-3.5">
-                    <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">BACKEND</p>
-                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">30+ API</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">6 类 Redis 异步队列</p>
+                    <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">DELIVERY</p>
+                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">降本 ~30%</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">从素材生成到成片交付全链路</p>
                   </div>
                   <div className="px-4 py-3.5">
                     <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">QUALITY</p>
                     <p className="font-mono-tech text-lg font-semibold text-electric mt-1">96 项全绿</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">自动化验收与脱敏交付</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">自动化测试验收与容器化部署</p>
                   </div>
                 </div>
 
@@ -383,7 +383,7 @@ export function Landing() {
             }`}
           >
             <p className={`text-sm ${isDev ? "text-zinc-400" : "text-ink-muted"}`}>
-              首页仅精选 3 部代表作深度展开，更多漫剧资产与工程项目已归档至作品集。
+              首页仅精选 {curatedProjects.length} 部代表作深度展开，更多漫剧资产与工程项目已归档至作品集。
             </p>
             <Link
               to="/portfolio"

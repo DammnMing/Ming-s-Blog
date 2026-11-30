@@ -72,7 +72,7 @@ export function Layout() {
 
   return (
     <div
-      className={`min-h-screen flex flex-col transition-colors duration-300 ${
+      className={`min-h-screen flex flex-col transition-colors duration-300 print:min-h-0 print:block ${
         isDevTheme ? "bg-obsidian text-zinc-100" : isPublicShowcase ? "bg-paper text-ink" : ""
       }`}
     >
@@ -250,10 +250,10 @@ export function Layout() {
       <main
         className={
           isHome
-            ? "flex-1"
+            ? "flex-1 print:p-0 print:m-0 print:max-w-none"
             : isShowcase
-              ? "flex-1 mx-auto w-full max-w-6xl px-4 sm:px-8 py-12 sm:py-16"
-              : "flex-1 mx-auto w-full max-w-5xl px-4 py-8"
+              ? "flex-1 mx-auto w-full max-w-6xl px-4 sm:px-8 py-12 sm:py-16 print:p-0 print:m-0 print:max-w-none"
+              : "flex-1 mx-auto w-full max-w-5xl px-4 py-8 print:p-0 print:m-0 print:max-w-none"
         }
       >
         <Outlet />

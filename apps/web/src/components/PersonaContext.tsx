@@ -16,6 +16,8 @@ const PersonaContext = createContext<PersonaContextValue | null>(null);
 export function PersonaProvider({ children }: { children: ReactNode }) {
   const [persona, setPersonaState] = useState<Persona>(() => {
     try {
+      const param = new URLSearchParams(window.location.search).get("persona");
+      if (param === "dev" || param === "aigc") return param;
       const saved = localStorage.getItem(STORAGE_KEY);
       return saved === "dev" ? "dev" : "aigc";
     } catch {

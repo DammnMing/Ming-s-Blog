@@ -25,7 +25,7 @@ export function LandingMasthead({ isDev }: { isDev: boolean }) {
           </div>
           {isDev && (
             <span className="hidden sm:inline-block font-mono-tech text-xs sm:text-sm tracking-widest text-electric pb-1">
-              // FULLSTACK
+              // AI-NATIVE FULLSTACK
             </span>
           )}
         </div>
@@ -480,23 +480,23 @@ export function DevProductStage({
         {/* 单行紧凑工程指标条 */}
         <div className="grid grid-cols-3 divide-x divide-blue-400/15 border-t border-blue-400/15 bg-[#050912] py-2.5 text-[11px] font-mono-tech">
           <div className="px-3 sm:px-4">
-            <span className="block text-[9px] text-slate-500">CONCURRENCY</span>
-            <span className="text-slate-100">30+ ONLINE</span>
+            <span className="block text-[9px] text-slate-500">PRODUCTION</span>
+            <span className="text-slate-100">30 DAILY USERS</span>
           </div>
           <div className="px-3 sm:px-4">
             <span className="block text-[9px] text-slate-500">COST DELTA</span>
             <span className="text-electric">-30% PROD</span>
           </div>
           <div className="px-3 sm:px-4 text-right">
-            <span className="block text-[9px] text-slate-500">API · QUEUE</span>
-            <span className="text-slate-100">30+ · 6W</span>
+            <span className="block text-[9px] text-slate-500">QUALITY</span>
+            <span className="text-slate-100">96 TESTS PASS</span>
           </div>
         </div>
       </div>
 
-      {/* 3 大工程系统切换条 */}
+      {/* 工程系统切换条（自适应列数） */}
       {projects.length > 1 && (
-        <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div className={`mt-3 grid grid-cols-1 gap-2 ${projects.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}>
           {projects.map((proj, idx) => {
             const active = proj.id === current.id;
             return (
