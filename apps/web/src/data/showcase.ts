@@ -45,6 +45,12 @@ export interface ShowcaseProject {
   videoUrl?: string;
   /** 预留：视频封面图 */
   posterUrl?: string;
+  /** 可选：项目线上体验二维码图片路径与标注 */
+  qrCodeUrl?: string;
+  qrCodeCaption?: string;
+  /** 可选：历史战绩/榜单实证截图路径与标注 */
+  proofImageUrl?: string;
+  proofCaption?: string;
   /** 工程项目分层架构拓扑数据（用于蓝黑架构视图与脱敏项目展示） */
   architecture?: ProjectArchitecture;
 }
@@ -82,7 +88,13 @@ export interface DevResumeData {
   summary: string;
   highlights: HighlightItem[];
   workExperience: ResumeWorkExp[];
-  projects: { name: string; role: string; points: string[] }[];
+  projects: {
+    name: string;
+    role: string;
+    points: string[];
+    qrCodeUrl?: string;
+    qrCodeCaption?: string;
+  }[];
   techStack: { cat: string; items: string }[];
   education: ResumeEducation[];
   certs: string;
@@ -103,6 +115,7 @@ export interface PersonaHomeCopy {
 export const SHOWCASE_PROFILE = {
   name: "李佳铭",
   siteName: "SubMing.Top",
+  siteUrl: "https://blog.subming.top",
   titles: ["AIGC 漫剧制片人", "全栈开发工程师"],
   location: "杭州",
   email: "jming2568@gmail.com",
@@ -119,15 +132,15 @@ export const PERSONA_HOME_COPY: Record<Persona, PersonaHomeCopy> = {
     badge: "AIGC 漫剧制片 × 自研生产引擎",
     headlineTop: "让想象力，",
     headlineAccent: "成为工业流水线。",
-    lead: "从单部破百万收藏的 64 集爆款，到并行交付 400 余集的长篇产线——我不只把故事拍成画面，更自己写下支撑它运转的代码。",
+    lead: "从首周登顶红果榜首、热度达 5,246 万的历史爆款，到多部长篇连载的并行统筹交付——我不只把故事拍成画面，更自己写下支撑产线运转的代码。",
     highlights: [
-      { label: "红果收藏", value: "100万+", desc: "《重生之一条蛇》首月交付爆款" },
-      { label: "累计产出", value: "400+ 集", desc: "6+ 部漫剧并行统筹交付" },
-      { label: "制作降本", value: "约 30%", desc: "自研平台替代繁琐手工流转" },
+      { label: "红果收藏", value: "100万+", desc: "《重生之一条蛇》首周登顶留存战绩" },
+      { label: "长篇统筹", value: "6+ 部连载", desc: "5-6 人团队并行交付全流程" },
+      { label: "工具提效", value: "自研中台", desc: "替代手工流转，显著降本增效" },
       { label: "9 个月两连升", value: "制作→技术负责人", desc: "懂内容现场更懂落地效率" },
     ],
     featuredTitle: "镇馆代表作与产线实践",
-    featuredSubtitle: "从破亿播放的爆款片场，到把单集成本打下来 30% 的内部引擎",
+    featuredSubtitle: "从首周登顶的爆款片场，到用自研中台替代手工流转的工业化产线",
     ctaTitle: "既能把控成片质感，也能搭起降本产线。",
     ctaDesc: "完整的 6 部漫剧统筹细节、五步制片 SOP 与团队交付履历已整理在正式简历；想直接审片与看工程实绩，请进作品集。",
   },
@@ -135,17 +148,17 @@ export const PERSONA_HOME_COPY: Record<Persona, PersonaHomeCopy> = {
     badge: "AI-NATIVE FULLSTACK × PRODUCTION PIPELINE",
     headlineTop: "不为演示写代码，",
     headlineAccent: "只为产线造引擎。",
-    lead: "懂业务的 AI 驱动型全栈开发者。独立交付支撑 30 人日常生产的 AIGC 中台，擅长借助 AI 工程化工作流，将团队真实卡点快速转化为可量化的降本工具。",
+    lead: "懂业务的 AI 驱动型全栈开发者。独立交付企业级 AIGC 生产中台与三端一体化商业 H5 平台，擅长借助 AI 工程化工作流将团队痛点快速落地为稳定运转的生产系统。",
     highlights: [
-      { label: "生产级落地", value: "30 人日用", desc: "日流水三千+，已获国家软件著作权" },
-      { label: "业务实效", value: "降本 ~30%", desc: "素材生成到成片交付全链路闭环" },
-      { label: "交付质量", value: "96 项全绿", desc: "自动化验收测试与容器化上线" },
+      { label: "正式投产", value: "AIGC 中台", desc: "承载多人协同与高频重负载生成" },
+      { label: "三端交付", value: "Web / H5", desc: "辰欣健康之家全链路商业闭环" },
+      { label: "质量门禁", value: "自动化验收", desc: "核心测试全绿与容器化可回滚" },
       { label: "AI 工程协作", value: "AI 工作流", desc: "善用 AI 编程极速原型到生产交付" },
     ],
-    featuredTitle: "核心系统与跨界交付",
-    featuredSubtitle: "先看多人协作生产级异步中台与三端商业交付，用真实上线结果说话",
+    featuredTitle: "核心系统与商业交付",
+    featuredSubtitle: "先看企业级异步生产中台与三端一体化健康管理 H5 平台，用真实上线结果说话",
     ctaTitle: "找一个懂业务、能用 AI 极速交付生产工具的开发者？",
-    ctaDesc: "项目落地细节、AI 工程化工作流、运维与服役履历均在正式简历页，支持一键复制邮箱与纯白单页 A4 打印。",
+    ctaDesc: "项目落地细节、AI 工程化工作流、运维与服役履历均在正式简历页，支持一键复制邮箱与出版物级单页 A4 打印。",
   },
 };
 
@@ -157,20 +170,20 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     category: "dev",
     role: "独立开发",
     tagline: "企业级 AIGC 内容生产平台",
-    episodes: "V0.5.9 正式服务",
-    team: "30 人团队日常稳定生产，日流水达三千以上",
-    result: "覆盖生成任务、素材资产、成本记录到成片交付全链路，成本降低约 30%",
-    tags: ["Next.js 16", "React 19", "PostgreSQL", "Redis", "Docker", "已获国家软著"],
+    episodes: "V0.5.9 正式投产",
+    team: "正式投入团队日常生产，承载多人协同与高频重负载生成",
+    result: "覆盖生成任务、素材资产、成本台账到成片交付全链路，显著降低产线试错与人力成本",
+    tags: ["Next.js 16", "React 19", "PostgreSQL", "Redis", "Docker", "正式投产"],
     featured: true,
     mediaUrl: "https://5dlqzo4ffvvvvjyv.public.blob.vercel-storage.com/uploads/1786666438296-3d2z0r.jpg",
     mediaType: "image",
     architecture: {
       endpoint: "prod://youyue-manju.app · v0.5.9",
-      status: "30 DAILY USERS",
+      status: "PROD RUNNING",
       layers: [
-        { idx: "01", layer: "CLIENT / WORKSPACE", spec: "Next.js 16 App Router · React 19", metric: "30 人日用" },
-        { idx: "02", layer: "API GATEWAY", spec: "业务接口 · 权限隔离与成本账本", metric: "日流水 3K+" },
-        { idx: "03", layer: "ASYNC PIPELINE", spec: "Redis 重算力异步任务调度与状态流转", metric: "降本 ~30%" },
+        { idx: "01", layer: "CLIENT / WORKSPACE", spec: "Next.js 16 App Router · React 19", metric: "多人协同" },
+        { idx: "02", layer: "API GATEWAY", spec: "业务接口 · 权限隔离与成本台账", metric: "稳定投产" },
+        { idx: "03", layer: "ASYNC PIPELINE", spec: "Redis 重算力异步任务调度与状态流转", metric: "重负载生成" },
         { idx: "04", layer: "PERSISTENCE & OSS", spec: "PostgreSQL 数据持久化 · 火山引擎 TOS", metric: "全链路闭环" },
       ],
     },
@@ -178,24 +191,26 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
   {
     id: 10,
     slug: "health-platform-miniapp",
-    title: "健康会员三端一体化平台 & 小程序",
+    title: "辰欣健康之家 — 三端一体化 Web / H5 平台",
     category: "dev",
-    role: "业务全栈交付 & 小程序迁移",
-    tagline: "商业级会员测评、健康课程、报告闭环与三端分流系统",
-    episodes: "V0.3.0 预发布验收",
-    team: "独立交付 Web 三端 + 原生微信小程序",
-    result: "完成用户/门店/总部 Vue 3 三端独立构建与 Nginx 子域名分流，原生 TS+Sass 16 页小程序全闭环交付，96 项自动化测试全绿",
-    tags: ["NestJS", "Vue 3", "PostgreSQL 16", "原生小程序 TS", "Docker Compose", "Nginx"],
+    role: "独立全栈重构与交付",
+    tagline: "商业级会员测评、健康课程、到店核销与总部管理三端系统",
+    episodes: "V0.3.0 体验上线",
+    team: "独立交付用户 H5 端 + 门店核销端 + 总部管理台",
+    result: "完成 Vue 3 三端独立构建与 Nginx 子域名分流，打通扫码免登录测评、课程积分、门店核销与总部审计闭环，全仓自动化测试与真机走查通过",
+    tags: ["NestJS", "Vue 3", "Vant H5", "PostgreSQL 16", "Docker Compose", "Nginx"],
     featured: true,
     mediaUrl: "/cover-health-platform.jpg",
     mediaType: "image",
+    qrCodeUrl: "/qr-chenxin-demo.png",
+    qrCodeCaption: "辰欣健康之家 · 项目展示页",
     architecture: {
       endpoint: "monorepo://health-platform · v0.3.0",
-      status: "96 TESTS PASS",
+      status: "STAGING LIVE",
       layers: [
-        { idx: "01", layer: "MULTI-CLIENTS", spec: "Vue 3 三端独立构建 + 原生 TS/Sass 小程序 16 页", metric: "全闭环交付" },
+        { idx: "01", layer: "MULTI-CLIENTS", spec: "Vue 3 + Vant 用户 H5 端 / 门店端 / 总部管理台独立构建", metric: "三端闭环" },
         { idx: "02", layer: "EDGE ROUTING", spec: "Nginx 按 Host 子域名分流 · 旧路径 301 兼容", metric: "三端物理隔离" },
-        { idx: "03", layer: "CORE API", spec: "NestJS + Prisma · 测评计分黄金样例 71/71 一致", metric: "96 项全绿" },
+        { idx: "03", layer: "CORE API", spec: "NestJS + Prisma · 测评计分与幂等核销校验", metric: "门禁全绿" },
         { idx: "04", layer: "INFRA & MEDIA", spec: "PostgreSQL 16 + Docker Compose + COS 视频流", metric: "容器化可回滚" },
       ],
     },
@@ -236,14 +251,16 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     title: "《玄幻开局：重生之一条蛇》",
     category: "manga",
     role: "核心制作成员",
-    tagline: "上线首天力压斩仙台登顶排行榜第一，随后红果播放量破亿",
+    tagline: "上线首周登顶红果漫剧热播榜首，榜首热度达 5,246 万，累计播放破亿级",
     episodes: "64 集（2D 版）",
     team: "6 人团队",
-    result: "红果平台收藏破 100 万，入职首月交付",
-    tags: ["爆款", "Seedance", "3D 国漫"],
+    result: "历史代表爆款：红果收藏破 100 万+，留存榜首 5,246 万热度截屏与原始工程档案",
+    tags: ["历史爆款", "Seedance", "3D 国漫"],
     featured: true,
     mediaUrl: "https://5dlqzo4ffvvvvjyv.public.blob.vercel-storage.com/uploads/1786666246277-ilyrb6.jpg",
     mediaType: "image",
+    proofImageUrl: "/proof-snake-rank1.jpg",
+    proofCaption: "红果漫剧热播榜 No.1（5,246 万热度）历史留档",
   },
   {
     id: 9,
@@ -323,12 +340,12 @@ export const SHOWCASE_RESUMES: { aigc: AigcResumeData; dev: DevResumeData } = {
     label: "AIGC 漫剧制片",
     title: "AI 漫剧制作组长 / AIGC 漫剧制片 / 内容产线管理",
     summary:
-      "1 年 AI 漫剧一线实战，入职 9 个月两连升（制作岗 → 组长 → 技术部负责人）。兼具爆款内容统筹与自研生产平台降本能力，既能把控成片质感，也能搭起工业化交付产线。",
+      "近 1 年 AI 漫剧一线实战，入职 9 个月两连升（制作岗 → 组长 → 技术部负责人）。兼具爆款长篇内容统筹与自研生产平台提效能力，既能把控成片质感与排期节奏，也能用工程化工具搭起标准化交付产线。",
     highlights: [
-      { label: "爆款交付", value: "100万+ 收藏", desc: "《重生之一条蛇》红果破亿" },
-      { label: "团队产能", value: "400+ 集", desc: "5-6 人并行交付 6+ 部漫剧" },
-      { label: "产线降本", value: "约 30%", desc: "自研平台打通资产与流转" },
-      { label: "晋升速度", value: "9 个月两连升", desc: "制作岗 → 组长 → 技术负责人" },
+      { label: "历史爆款", value: "首周登顶", desc: "《重生之一条蛇》热度 5,246 万" },
+      { label: "收藏里程碑", value: "100万+ 收藏", desc: "留存榜单截图与原始工程" },
+      { label: "长篇统筹", value: "6+ 部连载", desc: "5-6 人团队并行交付全流程" },
+      { label: "工具提效", value: "自研中台", desc: "替代手工流转，显著降本增效" },
     ],
     workExperience: [
       {
@@ -336,15 +353,15 @@ export const SHOWCASE_RESUMES: { aigc: AigcResumeData; dev: DevResumeData } = {
         period: "2025.11 – 2026.08",
         role: "动态漫部 6 组组长（2026.02 晋升）→ 技术部负责人（2026.05 晋升）",
         points: [
-          "首月参与交付爆款《重生之一条蛇》（红果收藏 100 万+、播放破亿），3 个月后凭交付质量升任组长",
-          "带 5-6 人团队并行交付 6+ 部漫剧（累计 400+ 集），把控任务拆解到集到人、倒排档期与甲方审阅闭环",
-          "落地「初模→定模→资产→成片→审核」五步流程，引入 Seedance 2.0 / Vidu Q3 并沉淀提示词库与 21 条技术索引",
-          "独立开发「优阅漫剧助手」生产平台替代人工传图算账，直接降本约 30%（已获国家软件著作权）",
+          "入职首月核心参与《重生之一条蛇》，上线首周登顶红果漫剧榜首（热度 5,246 万、收藏破百万，累计播放破亿级），3 个月后凭交付质量升任组长",
+          "带 5-6 人团队并行统筹 6+ 部多风格长篇漫剧连载交付，把控任务拆解到集到人、倒排档期与甲方审阅闭环",
+          "落地「初模→定模→资产→成片→审核」五步标准流程，引入 Seedance 2.0 / Vidu Q3 并沉淀团队提示词规范与技术验收 SOP",
+          "独立开发「优阅漫剧助手」企业级生产中台替代人工传图与手工算账，显著缩短交付周期并降低产线试错与人力成本",
         ],
       },
     ],
     works: [
-      { name: "《重生之一条蛇》", role: "核心制作成员", result: "64 集 · 红果收藏 100 万+、播放破亿，首月交付" },
+      { name: "《重生之一条蛇》", role: "核心制作成员", result: "64 集 · 历史代表爆款：首周登顶红果榜首（热度 5,246 万、收藏破百万，留存工程与榜单档案）" },
       { name: "《乡村神医 / 重生为狗》", role: "组长 / 全流程统筹", result: "76 集 · 统筹初模到成片全流程与甲方审阅" },
       { name: "《开局斩龙》", role: "组长", result: "78 集 · 搭建人设建模与场景拆分提示词体系" },
       { name: "《慷慨大师兄》", role: "组长 / 制作统筹", result: "78 集 · 统筹人物及浩然峰 10+ 场景道具资产" },
@@ -355,13 +372,13 @@ export const SHOWCASE_RESUMES: { aigc: AigcResumeData; dev: DevResumeData } = {
       { item: "AI 内容生产", desc: "Seedance 2.0 / Vidu Q3 / Seedream 实战；提示词工程、多模态一致性与资产库管理" },
       { item: "制片与带教", desc: "排期倒排、任务拆解到集到人、多轮高清审核门禁、甲方沟通及新人带教" },
       { item: "产线标准化", desc: "五步标准化制作流程、多版本交付机制，从 0 到 1 搭建团队协作规范" },
-      { item: "工具化提效", desc: "独立开发内部生产工具解决产线瓶颈（降本 ~30%、质量分级控制）" },
+      { item: "工具化提效", desc: "独立开发内部生产中台解决产线瓶颈（任务自动化流转、质量分级控制与成本台账）" },
       { item: "全栈技术底牌", desc: "Next.js / TypeScript / PostgreSQL / Docker 全栈开发与 NAS 内网运维" },
     ],
     education: [
+      { period: "2023.09 – 2025.10", school: "转型与技能积累期", desc: "黄冈职院电工培训（结业）+ 系统自学全栈开发" },
       { period: "2021.09 – 2023.09", school: "武警西藏总队山南支队", desc: "高原服役两年 · 个人嘉奖、“四有”优秀士兵" },
       { period: "2018.09 – 2021.06", school: "武汉铁路职业技术学院", desc: "大专 · 电子商务" },
-      { period: "2023.09 – 2025.10", school: "转型与技能积累期", desc: "黄冈职院电工培训（结业）+ 系统自学全栈开发" },
     ],
     certs: "电工职业技能等级证书（中级）｜ 普通话二级甲等 ｜ 驾驶证 C1",
   },
@@ -370,11 +387,11 @@ export const SHOWCASE_RESUMES: { aigc: AigcResumeData; dev: DevResumeData } = {
     label: "AI 应用全栈",
     title: "AI 应用落地工程师 / 业务向全栈开发",
     summary:
-      "西藏武警退伍后自学全栈入行，9 个月从一线晋升为技术部负责人。擅长借助 AI 编程工作流快速将业务卡点落地为线上生产工具，独立交付支撑 30 人日常生产的 AIGC 中台并实现降本约 30%。",
+      "西藏武警退伍后自学全栈入行，在湖北优阅 9 个月实现「一线制作 → 组长 → 技术部负责人」两连升。擅长借助 AI 工程化工作流将业务痛点快速落地为线上生产系统，已独立交付企业级 AIGC 生产中台与商业级三端健康管理 H5 平台。",
     highlights: [
-      { label: "生产级落地", value: "30 人日用", desc: "日流水三千+，已获国家软著" },
-      { label: "业务实效", value: "降本 ~30%", desc: "素材到成片全链路闭环" },
-      { label: "交付质量", value: "96 项全绿", desc: "自动化验收与容器化部署" },
+      { label: "正式投产", value: "AIGC 中台", desc: "承载多人协同与高频重负载生成" },
+      { label: "三端交付", value: "Web / H5", desc: "辰欣健康之家全链路商业闭环" },
+      { label: "质量门禁", value: "自动化验收", desc: "核心测试全绿与容器化可回滚" },
       { label: "AI 工程协作", value: "AI 工作流", desc: "AI 编程极速落地与质量门禁" },
     ],
     workExperience: [
@@ -383,50 +400,45 @@ export const SHOWCASE_RESUMES: { aigc: AigcResumeData; dev: DevResumeData } = {
         period: "2025.11 – 2026.08",
         role: "技术部负责人 / 全栈工程师（9 个月内两次晋升）",
         points: [
-          "独立承担内部 AIGC 生产中台交付、官网维护、NAS 存储搭建与内网服务部署",
-          "结合一线带队交付 400+ 集漫剧经验，将产线真实卡点快速转化为可落地的工具与工作流",
-          "沉淀技术知识库（21 条索引 + 12 篇接口文档），落地 AI 辅助研发与自动化验收规范",
+          "独立承担企业内部 AIGC 生产中台研发与正式投产、官网维护、NAS 存储搭建与内网服务部署",
+          "结合一线带队交付多部长篇漫剧的实战经验，将产线真实卡点快速转化为可落地的工具与工作流",
+          "沉淀团队提示词规范、接口文档与 AI 辅助研发验收 SOP，打通从原型设计到自动化验收的工程闭环",
         ],
       },
     ],
     projects: [
       {
-        name: "优阅漫剧助手 — 多人协作 AIGC 生产中台",
-        role: "独立交付 · 2026.05 – 2026.08 · V0.5.9 · 已获国家软件著作权",
+        name: "优阅漫剧助手 — 企业级 AIGC 内容生产中台",
+        role: "独立交付 · 2026.05 – 2026.08 · V0.5.9 正式投产",
         points: [
-          "业务落地：解决漫剧团队人工传图、算账与进度失控痛点，基于 Next.js 16 + PostgreSQL 独立交付多人协作中台，支撑 30 人日用与日流水三千+",
-          "异步管线：采用 Redis 异步任务队列编排多模态生成、结果归档与后处理，打通 Seedance / GPT Image 2、火山 TOS 存储、成本账本与支付闭环",
-          "提效与验收：借助 AI 工程化工作流极速迭代，配合 Playwright 端到端验收与 Docker 仿真环境稳定上线，团队制片成本直降约 30%",
+          "业务落地：针对漫剧团队人工传图、手工算账与进度失控痛点，基于 Next.js 16 + PostgreSQL 独立交付多人协作中台，正式投入团队日常生产，稳定承载多人并发操作与高频批量生图/生视频重负载任务",
+          "异步调度：采用 Redis 异步任务队列编排多模态生成、素材归档与状态流转，打通 Seedance / GPT Image 2 模型调用、火山 TOS 存储、精细化成本台账与支付闭环",
+          "交付实效：借助 AI 工程化工作流快速迭代，配合 Playwright 端到端验收与 Docker 仿真环境稳定上线，以标准化工具替代繁琐手工流转，切实缩短交付周期并显著降本增效",
         ],
       },
       {
-        name: "健康会员三端一体化平台 & 原生微信小程序",
-        role: "业务全栈交付 & 小程序迁移 · V0.3.0 验收通过",
+        name: "辰欣健康之家 — 三端一体化健康管理 Web / H5 平台",
+        role: "独立全栈重构与交付 · 2026.10 – 2026.11 · V0.3.0 体验上线",
+        qrCodeUrl: "/qr-chenxin-demo.png",
+        qrCodeCaption: "辰欣健康之家 · 项目展示页",
         points: [
-          "核心交付：基于 NestJS + Prisma + PostgreSQL 16 落地测评计分与报告闭环，71 项业务黄金样例逐条一致，96 项自动化测试全绿",
-          "多端上线：完成用户/门店/管理端 Vue 3 三端独立构建与 Nginx 子域名分流，兼容旧路径平滑跳转",
-          "小程序与部署：交付 16 页原生微信小程序（TS + Sass，零第三方运行时依赖），配合 Docker Compose 与 COS 视频流完成全链路验收",
-        ],
-      },
-      {
-        name: "AI 工程实践 — 飞书文档管家 Agent & 多 Agent 协作",
-        role: "AI 工作流设计与落地 · 2026.03",
-        points: [
-          "开发飞书文档 Agent 自动解析剧本并增量生成人物/场景设定表，建立「需求→方案→Skill→回归验收」可复用 AI 编程工作流",
+          "商业闭环：面向中老年会员与线下门店场景，基于 NestJS + Prisma + PostgreSQL 16 独立交付「扫码免登录分诊测评 → 报告与 30 天调理方案 → 看课答题得积分 → 到店核销兑换 → 总部课程与审计管理」全链路",
+          "三端架构：采用 Vue 3 + Vite + Vant 单仓构建用户移动 H5 端、门店核销端与总部桌面管理台三份独立产物，通过 Nginx 按 Host 子域名分流并兼容旧路径 301 平滑跳转，完成旧栈归档下架与新栈容器化灰度发布",
+          "质量与体验：落地适老化免登录扫码直达与报告串码找回机制，保障门店并发核销幂等扣分与审计可撤销；全仓通过自动化测试与门禁校验并完成微信真机走查，欢迎扫码体验",
         ],
       },
     ],
     techStack: [
-      { cat: "前端与语言", items: "TypeScript / Node.js / Python；React 19 / Next.js 16 / Vue 3 / Vite / 原生微信小程序（TS+Sass）" },
+      { cat: "前端与语言", items: "TypeScript / Node.js / Python；React 19 / Next.js 16 / Vue 3 / Vite / Vant 移动 H5" },
       { cat: "后端与数据", items: "NestJS / Hono / Next.js API；PostgreSQL 16 / SQLite / Drizzle / Prisma；Redis 异步任务调度与队列编排" },
       { cat: "部署与运维", items: "Linux / Nginx（子域名分流）/ Systemd / Docker Compose / PgBouncer；Playwright 验收与质量门禁" },
       { cat: "AIGC 与存储", items: "Seedance 2.0 / Vidu Q3 / Seedream 双协议调用；腾讯云 COS / 阿里云 OSS / 火山 TOS / Vercel Blob" },
       { cat: "AI 工程化", items: "Claude Code / Codex 深度协作、Agent 架构、Skill 路由与多 Agent 任务治理" },
     ],
     education: [
+      { period: "2023.09 – 2025.10", school: "转型与自学全栈期", desc: "电工全日制培训（结业）+ 自学全栈 + 硬件运维" },
       { period: "2021.09 – 2023.09", school: "武警西藏总队山南支队", desc: "高原服役两年 · 个人嘉奖、“四有”优秀士兵" },
       { period: "2018.09 – 2021.06", school: "武汉铁路职业技术学院", desc: "大专 · 电子商务" },
-      { period: "2023.09 – 2025.10", school: "转型与自学全栈期", desc: "电工全日制培训（结业）+ 自学全栈 + 硬件运维" },
     ],
     certs: "电工职业技能等级证书（中级）｜ 普通话二级甲等 ｜ 驾驶证 C1",
   },
@@ -438,8 +450,8 @@ export const SHOWCASE_TIMELINE: TimelineItem[] = [
     title: "湖北优阅文化传媒有限公司",
     subtitle: "一线制作 → 组长 → 技术部负责人（9 个月两连升）",
     description:
-      "既带队交付了 400+ 集 AI 漫剧，又独立开发出支撑 30 人日常生产的企业级 AIGC 中台，用技术把团队制作成本拉低约 30%。",
-    tags: ["技术部负责人", "独立全栈", "降本30%"],
+      "既带队并行交付多部长篇 AI 漫剧，又独立开发出正式投产的企业级 AIGC 生产中台，用工程化工具替代繁琐手工流转，显著提升产线交付效率与成本控制力。",
+    tags: ["技术部负责人", "独立全栈", "产线提效"],
   },
   {
     period: "2023.09 – 2025.10",

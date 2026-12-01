@@ -124,6 +124,67 @@ export function ShowcaseProjectModal({
           </p>
         </div>
 
+        {project.qrCodeUrl && (
+          <div
+            className={`mt-4 p-4 border flex items-center gap-4 ${
+              isDevTheme
+                ? "border-blue-400/25 bg-[#080F1E] text-zinc-200"
+                : "border-hairline bg-paper-alt/50 text-ink"
+            }`}
+          >
+            <img
+              src={project.qrCodeUrl}
+              alt={project.qrCodeCaption || project.title}
+              className="w-20 h-20 object-contain bg-white p-1 border border-white/20 shrink-0"
+            />
+            <div className="space-y-1">
+              <p className={`font-mono-tech text-xs tracking-wide ${isDevTheme ? "text-electric" : "text-vermilion"}`}>
+                {project.qrCodeCaption || "线上项目展示页"}
+              </p>
+              <p className={`text-xs leading-relaxed ${isDevTheme ? "text-zinc-300" : "text-ink-muted"}`}>
+                微信扫一扫，直接体验线上 H5 测评与产品展示流程。
+              </p>
+            </div>
+          </div>
+        )}
+
+        {project.proofImageUrl && (
+          <div
+            className={`mt-4 p-4 border flex flex-col sm:flex-row sm:items-center gap-4 ${
+              isDevTheme
+                ? "border-blue-400/25 bg-[#080F1E] text-zinc-200"
+                : "border-hairline bg-paper-alt/50 text-ink"
+            }`}
+          >
+            <a
+              href={project.proofImageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`shrink-0 overflow-hidden border block ${
+                isDevTheme ? "border-white/15 hover:border-electric" : "border-hairline hover:border-ink"
+              } transition-colors`}
+              title="点击查看完整留档截图"
+            >
+              <img
+                src={project.proofImageUrl}
+                alt={project.proofCaption || project.title}
+                className="w-28 h-48 object-cover object-top"
+              />
+            </a>
+            <div className="space-y-1.5">
+              <p className={`font-mono-tech text-xs tracking-wide ${isDevTheme ? "text-electric" : "text-vermilion"}`}>
+                HISTORICAL PROOF · 历史战绩留档
+              </p>
+              <p className="text-sm font-medium">
+                {project.proofCaption || "历史上线榜单留档截图"}
+              </p>
+              <p className={`text-xs leading-relaxed ${isDevTheme ? "text-zinc-400" : "text-ink-muted"}`}>
+                原剧目前已在平台下线，此处留存上线期榜单截屏作为真实交付凭证；点击左侧缩略图可新窗口放大查看完整榜单。
+              </p>
+            </div>
+          </div>
+        )}
+
         <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-wrap gap-1.5">
             {project.tags.map((tag) => (

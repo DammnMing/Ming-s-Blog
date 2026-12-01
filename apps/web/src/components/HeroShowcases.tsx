@@ -81,7 +81,7 @@ export function LandingMasthead({ isDev }: { isDev: boolean }) {
               <span className="hidden md:inline"> · TS / NEXT / NEST / VUE / PG / DOCKER</span>
             </>
           ) : (
-            "HANGZHOU · 400+ EPISODES · -30% COST"
+            "HANGZHOU · AIGC DRAMA · PROD PIPELINE"
           )}
         </div>
       </div>
@@ -481,15 +481,15 @@ export function DevProductStage({
         <div className="grid grid-cols-3 divide-x divide-blue-400/15 border-t border-blue-400/15 bg-[#050912] py-2.5 text-[11px] font-mono-tech">
           <div className="px-3 sm:px-4">
             <span className="block text-[9px] text-slate-500">PRODUCTION</span>
-            <span className="text-slate-100">30 DAILY USERS</span>
+            <span className="text-slate-100">PROD RUNNING</span>
           </div>
           <div className="px-3 sm:px-4">
-            <span className="block text-[9px] text-slate-500">COST DELTA</span>
-            <span className="text-electric">-30% PROD</span>
+            <span className="block text-[9px] text-slate-500">MULTI-CLIENT</span>
+            <span className="text-electric">3-END WEB/H5</span>
           </div>
           <div className="px-3 sm:px-4 text-right">
             <span className="block text-[9px] text-slate-500">QUALITY</span>
-            <span className="text-slate-100">96 TESTS PASS</span>
+            <span className="text-slate-100">AUTO VERIFIED</span>
           </div>
         </div>
       </div>

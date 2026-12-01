@@ -127,18 +127,18 @@ export function Landing() {
                 <div className="mt-8 border border-blue-400/20 bg-[#0A1120]/85 divide-y sm:divide-y-0 sm:divide-x divide-blue-400/15 grid grid-cols-1 sm:grid-cols-3">
                   <div className="px-4 py-3.5">
                     <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">PRODUCTION</p>
-                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">30 人日用</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">日流水 3K+ 稳定运行</p>
+                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">正式投产</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">承载团队高频批量多模态生产</p>
                   </div>
                   <div className="px-4 py-3.5">
                     <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">DELIVERY</p>
-                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">降本 ~30%</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">从素材生成到成片交付全链路</p>
+                    <p className="font-mono-tech text-lg font-semibold text-white mt-1">三端 Web/H5</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">辰欣健康之家全链路商业闭环</p>
                   </div>
                   <div className="px-4 py-3.5">
                     <p className="font-mono-tech text-[10px] tracking-widest text-slate-400">QUALITY</p>
-                    <p className="font-mono-tech text-lg font-semibold text-electric mt-1">96 项全绿</p>
-                    <p className="text-[11px] text-slate-400 mt-0.5">自动化测试验收与容器化部署</p>
+                    <p className="font-mono-tech text-lg font-semibold text-electric mt-1">自动化验收</p>
+                    <p className="text-[11px] text-slate-400 mt-0.5">门禁测试全绿与容器化可回滚</p>
                   </div>
                 </div>
 

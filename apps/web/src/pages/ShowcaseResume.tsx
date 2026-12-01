@@ -24,6 +24,21 @@ export function ShowcaseResume() {
     }
   };
 
+  const renderPoint = (pt: string) => {
+    const idx = pt.indexOf("：");
+    if (idx > 0 && idx <= 8) {
+      const lead = pt.slice(0, idx + 1);
+      const rest = pt.slice(idx + 1);
+      return (
+        <>
+          <strong className={`print-point-lead font-semibold ${isDevTheme ? "text-white" : "text-ink"}`}>{lead}</strong>
+          {rest}
+        </>
+      );
+    }
+    return pt;
+  };
+
   const sectionTitleCls = `print-section-title text-base sm:text-lg pb-2 mb-5 border-b flex items-center justify-between ${
     isDevTheme
       ? "border-white/10 text-white font-medium"
@@ -81,6 +96,7 @@ export function ShowcaseResume() {
       {/* 简历出版物主体（.print-resume-sheet 强制纯白 A4 纸质排版） */}
       <div className="print-area">
         <article
+          data-resume-persona={persona}
           className={`print-resume-sheet border ${
             isDevTheme
               ? "bg-obsidian-card border-white/15 text-zinc-100"
@@ -106,10 +122,20 @@ export function ShowcaseResume() {
                 <p className={`print-role-title text-sm sm:text-base mt-1.5 ${isDevTheme ? "text-zinc-300" : "text-ink-muted"}`}>
                   {current.title}
                 </p>
-                <div className={`print-contact flex flex-wrap gap-x-5 gap-y-1 text-xs font-mono-tech mt-4 ${isDevTheme ? "text-zinc-400" : "text-ink-muted"}`}>
-                  <span>LOC: {SHOWCASE_PROFILE.location}</span>
-                  <span>EMAIL: {SHOWCASE_PROFILE.email}</span>
-                  <span>GITHUB: {SHOWCASE_PROFILE.github}</span>
+                <div className={`print-contact flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono-tech mt-4 ${isDevTheme ? "text-zinc-400" : "text-ink-muted"}`}>
+                  <span>{SHOWCASE_PROFILE.location}</span>
+                  <span aria-hidden="true" className="opacity-40">·</span>
+                  <a href={`mailto:${SHOWCASE_PROFILE.email}`} className="hover:underline">
+                    {SHOWCASE_PROFILE.email}
+                  </a>
+                  <span aria-hidden="true" className="opacity-40">·</span>
+                  <a href={SHOWCASE_PROFILE.githubUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {SHOWCASE_PROFILE.githubUrl}
+                  </a>
+                  <span aria-hidden="true" className="opacity-40">·</span>
+                  <a href={SHOWCASE_PROFILE.siteUrl} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                    {SHOWCASE_PROFILE.siteUrl}
+                  </a>
                 </div>
               </div>
 
@@ -170,7 +196,7 @@ export function ShowcaseResume() {
                     </p>
                     <ul className={`print-bullets list-disc pl-5 space-y-1.5 text-sm leading-relaxed ${isDevTheme ? "text-zinc-300" : "text-ink/85"}`}>
                       {exp.points.map((pt) => (
-                        <li key={pt}>{pt}</li>
+                        <li key={pt}>{renderPoint(pt)}</li>
                       ))}
                     </ul>
                   </div>
@@ -183,7 +209,7 @@ export function ShowcaseResume() {
               <>
                 <section className="resume-section">
                   <div className={sectionTitleCls}>
-                    <span>03 / 代表漫剧作品（累计 400+ 集）</span>
+                    <span>03 / 代表漫剧作品</span>
                     <Link to="/portfolio?cat=manga" className="no-print font-mono-tech text-xs underline underline-offset-4 text-vermilion">
                       查看作品集封面 ↗
                     </Link>
@@ -232,11 +258,25 @@ export function ShowcaseResume() {
                           <h4 className="print-card-title font-semibold text-base text-white">{proj.name}</h4>
                           <p className="print-card-role font-mono-tech text-xs text-zinc-400 mt-1 mb-3">{proj.role}</p>
                         </div>
-                        <ul className="print-bullets list-disc pl-5 space-y-1.5 text-sm text-zinc-300 leading-relaxed">
-                          {proj.points.map((pt) => (
-                            <li key={pt}>{pt}</li>
-                          ))}
-                        </ul>
+                        <div className={proj.qrCodeUrl ? "print-project-with-qr flex flex-col sm:flex-row sm:items-start gap-4" : undefined}>
+                          <ul className="print-bullets list-disc pl-5 space-y-1.5 text-sm text-zinc-300 leading-relaxed flex-1">
+                            {proj.points.map((pt) => (
+                              <li key={pt}>{renderPoint(pt)}</li>
+                            ))}
+                          </ul>
+                          {proj.qrCodeUrl && (
+                            <div className="print-qr-box shrink-0 flex flex-col items-center p-2.5 border border-white/15 bg-black/40">
+                              <img
+                                src={proj.qrCodeUrl}
+                                alt={proj.qrCodeCaption || proj.name}
+                                className="print-qr-img w-24 h-24 object-contain bg-white p-1"
+                              />
+                              <span className="print-qr-caption mt-1.5 text-[10px] font-mono-tech text-zinc-300 text-center leading-tight max-w-[116px]">
+                                {proj.qrCodeCaption || "扫码体验项目"}
+                              </span>
+                            </div>
+                          )}
+                        </div>
                       </div>
                     ))}
                   </div>
