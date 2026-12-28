@@ -289,7 +289,7 @@ export const SHOWCASE_PROJECTS: ShowcaseProject[] = [
     result: "完成第一阶段产品 PRD 与架构契约，规划五大业务中心",
     tags: ["架构设计", "多模态", "PRD"],
     featured: false,
-    mediaUrl: "/cover-ignesis-engine.jpg",
+    mediaUrl: "/cover-ignesis-engine.webp",
     mediaType: "image",
     architecture: {
       endpoint: "arch://ignesis.platform · spec",

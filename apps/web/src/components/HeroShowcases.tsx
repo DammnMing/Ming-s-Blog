@@ -175,6 +175,8 @@ export function AigcMagazineCover({
             <img
               key={activeFrame.key}
               src={activeFrame.imageUrl}
+              fetchPriority="high"
+              decoding="async"
               alt={activeFrame.label}
               onError={() => setFailedKeys((prev) => ({ ...prev, [activeFrame.key]: true }))}
               className="absolute inset-0 w-full h-full object-cover object-center transition-all duration-700 ease-out"

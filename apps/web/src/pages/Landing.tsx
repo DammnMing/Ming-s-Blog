@@ -45,7 +45,7 @@ export function Landing() {
         key: "pipeline-02",
         label: "胶片产线",
         subLabel: "CINEMA REEL",
-        imageUrl: "/cover-aigc-pipeline.jpg",
+        imageUrl: "/cover-aigc-pipeline.webp",
         cornerTag: "02 / PIPELINE · 35MM FILM",
       },
     ],
@@ -558,6 +558,8 @@ export function Landing() {
               <>
                 <img
                   src="/bg-dev-atmosphere.jpg"
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   aria-hidden
                   className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-55"
@@ -570,7 +572,9 @@ export function Landing() {
             ) : (
               <>
                 <img
-                  src="/bg-aigc-atmosphere.jpg"
+                  src="/bg-aigc-atmosphere.webp"
+                  loading="lazy"
+                  decoding="async"
                   alt=""
                   aria-hidden
                   className="pointer-events-none absolute inset-0 w-full h-full object-cover object-center opacity-45"
